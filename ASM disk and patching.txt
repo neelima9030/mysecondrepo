@@ -1,0 +1,26 @@
+1. Run this command:
+#udevadm info --query=all --name=/dev/sdaq | egrep "WWN|SERIAL"   (copy o/p of ID_SERIAL)
+
+2. /etc/udev/rules.d/99-oracle-asm-disk.rules take backup and add entry by changing the ID serial and ORACLEASM
+
+3. Fire below command:
+#udevadm trigger
+
+to remove ASM:
+vi /etc/udev/rules.d/99-oracle-asm-disk.rules -- remove added disks
+udevadm trigger
+mail to adex to remove
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Before patching take pre-checks amd after take post checks then run the below cmd to know amy process or FS is not running:
+
+first create directory ---> > /tmp/results.txt
+for filename in *;do echo "$filename"; cat "$filename" | grep -A 2 "not" ; done > /tmp/result.txt --after running cat /tmp/result.txt
+
+Repo sync to patch locally:
+
+mount -t nfs 10.124.85.133:/repos/RHEL_REPOSITORIES/mirror/8/ /mnt/nfs_mount/
+reposync -p /mnt/nfs_mount/ --download-metadata --repo=rhel-8-for-x86_64-baseos-rpms
+reposync -p /mnt/nfs_mount/ --download-metadata --repo=rhel-8-for-x86_64-appstream-rpms
