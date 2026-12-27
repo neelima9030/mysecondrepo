@@ -24,3 +24,4 @@ Repo sync to patch locally:
 mount -t nfs 10.124.85.133:/repos/RHEL_REPOSITORIES/mirror/8/ /mnt/nfs_mount/
 reposync -p /mnt/nfs_mount/ --download-metadata --repo=rhel-8-for-x86_64-baseos-rpms
 reposync -p /mnt/nfs_mount/ --download-metadata --repo=rhel-8-for-x86_64-appstream-rpms
+added line here
